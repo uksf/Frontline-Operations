@@ -34,7 +34,7 @@ if (isNil "FLO_VirtUpdate" || {_forceReset}) then {
             _playerCacheInterval
         ]] call FLO_fnc_log;
         FLO_VirtUpdate set ["playerCacheInterval", _playerCacheInterval];
-        FLO_VirtUpdate set ["cachedPlayerPositions", []];
+        [[]] call FLO_fnc_virtualizationSetCachedPlayers;
         FLO_VirtUpdate set ["lastPlayerCacheTime", 0];
     };
 };

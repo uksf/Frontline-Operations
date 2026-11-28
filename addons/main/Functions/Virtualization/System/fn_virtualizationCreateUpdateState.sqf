@@ -15,6 +15,7 @@ createHashMapFromArray [
     ["lastPlayerCacheTime", 0],
     ["lastGroupCacheTime", 0],
     ["cachedPlayerPositions", []],
+    ["cachedPlayerLists", [[], [], [], [], [], [], [], []]],
     ["cachedGroupIds", []],
     ["activeUnitCount", 0],
     ["lastActivationFrame", -1],

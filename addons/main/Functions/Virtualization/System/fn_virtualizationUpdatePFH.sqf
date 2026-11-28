@@ -26,7 +26,7 @@ switch (toLower _mode) do {
         };
 
         private _disconnectEhId = addMissionEventHandler ["HandleDisconnect", {
-            FLO_VirtUpdate set ["cachedPlayerPositions", []];
+            [[]] call FLO_fnc_virtualizationSetCachedPlayers;
             FLO_VirtUpdate set ["lastPlayerCacheTime", -1e10];
             false
         }];

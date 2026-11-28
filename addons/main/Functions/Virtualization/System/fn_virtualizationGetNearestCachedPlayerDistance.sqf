@@ -5,21 +5,14 @@
  *   skipped unless _includeExcluded is set, which spawn-clearance checks use.
  *   Players in a landed or hovering aircraft count when _includeLowAir is set,
  *   which deactivation holds and spawn-clearance checks use.
+ *   Reads the per-mode position lists that FLO_fnc_virtualizationSetCachedPlayers builds.
  */
 
 params ["_pos", ["_includeAirPlayers", false, [true]], ["_includeExcluded", false, [true]], ["_includeLowAir", false, [true]]];
 
-private _cachedPlayers = FLO_VirtUpdate get "cachedPlayerPositions";
-private _nearest = 999999;
+private _positions = (FLO_VirtUpdate get "cachedPlayerLists") select (
+    ([0, 4] select _includeAirPlayers) + ([0, 2] select _includeExcluded) + ([0, 1] select _includeLowAir)
+);
+if (_positions isEqualTo []) exitWith { 999999 };
 
-{
-    _x params ["_playerPos", "_inAir", ["_excluded", false], ["_lowAir", false]];
-    if ((!_inAir || {_includeAirPlayers} || {_includeLowAir && {_lowAir}}) && {!_excluded || {_includeExcluded}}) then {
-        private _dist = _pos distance2D _playerPos;
-        if (_dist < _nearest) then {
-            _nearest = _dist;
-        };
-    };
-} forEach _cachedPlayers;
-
-_nearest
+selectMin (_positions apply { _pos distance2D _x })

@@ -22,7 +22,7 @@ private _cached = [];
     };
 } forEach ([] call FLO_fnc_getConnectedHumanPlayers);
 
-FLO_VirtUpdate set ["cachedPlayerPositions", _cached];
+[_cached] call FLO_fnc_virtualizationSetCachedPlayers;
 FLO_VirtUpdate set ["lastPlayerCacheTime", diag_tickTime];
 
 _cached

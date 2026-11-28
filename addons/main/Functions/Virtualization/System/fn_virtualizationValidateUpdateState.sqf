@@ -10,6 +10,7 @@ private _requiredKeys = [
     "lastPlayerCacheTime",
     "lastGroupCacheTime",
     "cachedPlayerPositions",
+    "cachedPlayerLists",
     "cachedGroupIds",
     "activeUnitCount",
     "currentBatchIndex",

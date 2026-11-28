@@ -8,6 +8,7 @@ class VirtualizationSystem {
     class virtualizationGetUpdateStatsDefaults {};
     class virtualizationGetUpdatePerfDefaults {};
     class virtualizationCachePlayers  {};
+    class virtualizationSetCachedPlayers {};
     class virtualizationRefreshPlayerCache {};
     class virtualizationReconcileTransportState {};
     class virtualizationRefreshCachedGroups {};
