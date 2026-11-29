@@ -85,7 +85,7 @@ class VirtualizationLifecycle {
     class activateVirtualGroup             {};
     class virtualizationTryActivateGroup   {};
     class deactivateVirtualGroup           {};
-    class virtualizationCanDeactivateGroup {};
+    class virtualizationGetDeactivationBlock {};
     class activateSavedVirtualGroup        {};
     class virtualizationCollectRealGroupVehicles {};
     class virtualizationConvertAssetCrewToInfantryRemnant {};

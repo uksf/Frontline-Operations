@@ -158,6 +158,7 @@ if (_nearestDist > _deactivationDist && {_isActive} && {
         _virtStats set ["missionHoldSkipsTotal", (_virtStats get "missionHoldSkipsTotal") + 1];
         _virtStats set ["missionHoldSkipsThisBatch", (_virtStats get "missionHoldSkipsThisBatch") + 1];
     } else {
+        if (diag_tickTime < (((missionNamespace getVariable ["FLO_VirtDeactivationBlocks", createHashMap]) getOrDefault [_groupId, [0]]) select 0)) exitWith {};
         private _deactivationLoad = [_groupData, true] call FLO_fnc_virtualizationGetGroupUnitLoad;
         ["VIRTUALIZATION", 3, format["Deactivating %1 (dist: %2m)", _groupId, round _nearestDist]] call FLO_fnc_log;
         private _deactStart = diag_tickTime;

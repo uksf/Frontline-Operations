@@ -44,7 +44,22 @@ if (isNull _realGroup) exitWith {
 };
 
 // Keep occupied vehicles physical, including all mounted FLO passenger groups.
-if !([_groupData, _realGroup] call FLO_fnc_virtualizationCanDeactivateGroup) exitWith { false };
+private _blocks = missionNamespace getVariable "FLO_VirtDeactivationBlocks";
+if (isNil "_blocks") then {
+    _blocks = createHashMap;
+    missionNamespace setVariable ["FLO_VirtDeactivationBlocks", _blocks];
+};
+private _block = [_groupData, _realGroup] call FLO_fnc_virtualizationGetDeactivationBlock;
+if (_block != "") exitWith {
+    (_blocks getOrDefault [_groupId, [0, "", -1e10]]) params ["", "_lastBlock", "_loggedAt"];
+    if (_block != _lastBlock || {diag_tickTime - _loggedAt >= 60}) then {
+        ["VIRTUALIZATION", 2, format ["Deactivation of %1 blocked: %2", _groupId, _block]] call FLO_fnc_log;
+        _loggedAt = diag_tickTime;
+    };
+    _blocks set [_groupId, [diag_tickTime + 10, _block, _loggedAt]];
+    false
+};
+_blocks deleteAt _groupId;
 
 [_groupId, _groupData, _realGroup] call FLO_fnc_virtualizationConvertAssetCrewToInfantryRemnant;
 

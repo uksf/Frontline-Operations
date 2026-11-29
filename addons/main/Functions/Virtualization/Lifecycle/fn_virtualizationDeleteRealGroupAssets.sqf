@@ -8,8 +8,9 @@ params [
     ["_retainDeadEntities", false, [false]]
 ];
 
-if !([_groupData, _realGroup, false] call FLO_fnc_virtualizationCanDeactivateGroup) then {
-    ["VIRTUALIZATION", 1, format ["Refusing entity deletion for %1: player or foreign occupant", _groupData get "id"]] call FLO_fnc_log;
+private _deletionBlock = [_groupData, _realGroup, false] call FLO_fnc_virtualizationGetDeactivationBlock;
+if (_deletionBlock != "") then {
+    ["VIRTUALIZATION", 1, format ["Refusing entity deletion for %1: %2", _groupData get "id", _deletionBlock]] call FLO_fnc_log;
     throw "Virtualization entity deletion crossed group ownership";
 };
 
