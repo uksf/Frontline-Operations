@@ -104,17 +104,26 @@ for "_i" from 1 to _groundCreateCap do {
     ] call FLO_fnc_commanderSpendingEvaluate;
     if !(_spendingDecision get "allowed") exitWith {};
 
-    private _reservationId = format ["TRANSPORT:%1:GROUND:%2:%3", _sideKey, round (diag_tickTime * 1000), _i];
-    if !(_resources call ["reserve", [_reservationId, _groundCost, "TRANSPORT", "Ground transport reserve", "COMMANDER", _spawnObjectiveId]]) exitWith {};
-    if !([_net, _sourceNodeId, _groundThroughputCost, "Ground transport reserve"] call FLO_fnc_logisticsNetworkConsumeThroughput) exitWith {
-        _resources call ["releaseReservation", [_reservationId, "Ground reserve source local supplies changed"]];
-    };
     private _objectiveReserveCount = if (_spawnObjectiveId in _groundByObjective) then {
         _groundByObjective get _spawnObjectiveId
     } else {
         0
     };
     private _spawnPos = [_net, _spawnObjectiveId, _objectiveReserveCount, "ground", _reservePos] call FLO_fnc_transportResolveReserveSpawnPosition;
+    _spawnPos = [_spawnPos, 500] call FLO_fnc_getSafeLandPos;
+    if (surfaceIsWater _spawnPos) exitWith {
+        private _warnedUntil = _net getOrDefaultCall ["_wetReserveWarnedUntil", {createHashMap}, true];
+        if ((_warnedUntil getOrDefault [_spawnObjectiveId, 0]) <= diag_tickTime) then {
+            _warnedUntil set [_spawnObjectiveId, diag_tickTime + 300];
+            ["LOGISTICS", 2, format ["Skipped ground transport reserve at %1: no land within 500m of %2", _spawnObjectiveId, _spawnPos]] call FLO_fnc_log;
+        };
+    };
+
+    private _reservationId = format ["TRANSPORT:%1:GROUND:%2:%3", _sideKey, round (diag_tickTime * 1000), _i];
+    if !(_resources call ["reserve", [_reservationId, _groundCost, "TRANSPORT", "Ground transport reserve", "COMMANDER", _spawnObjectiveId]]) exitWith {};
+    if !([_net, _sourceNodeId, _groundThroughputCost, "Ground transport reserve"] call FLO_fnc_logisticsNetworkConsumeThroughput) exitWith {
+        _resources call ["releaseReservation", [_reservationId, "Ground reserve source local supplies changed"]];
+    };
 
     private _groupId = [_managedSide, "ground", _spawnObjectiveId, _spawnPos] call FLO_fnc_transportCreateReserveCarrier;
     if (_groupId isEqualTo "") then {
