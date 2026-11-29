@@ -99,7 +99,7 @@ private _targetContext = createHashMapFromArray [
     ["contactAgeSeconds", _contact get "ageSeconds"],
     ["uncertaintyRadius", _contact get "uncertaintyRadius"]
 ];
-_manager set ["lastRefusal", "BEFORE_AUTHORIZATION"];
+_manager set ["lastRefusal", "NO_AVAILABLE_BATTERY_OR_REQUEST_BLOCKED"];
 private _authorized = _manager call ["_requestFireMission", [
     _contact get "targetPos",
     _config get "frontlineArtilleryRounds",

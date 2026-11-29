@@ -80,4 +80,13 @@ private _selected = createHashMapFromArray [
     _selected set ["activatedForSelection", !_wasActive];
 } forEach _ranked;
 
+if ((_selected get "groupId") == "") then {
+    _manager set ["lastRefusal", format ["NO_LIVE_BATTERY:candidates=%1 cooldown=%2 activationFailed=%3 emptyPlan=%4",
+        count _ranked,
+        _selected get "rejectedCooldown",
+        _selected get "activationFailures",
+        _selected get "emptyPlans"
+    ]];
+};
+
 _selected
