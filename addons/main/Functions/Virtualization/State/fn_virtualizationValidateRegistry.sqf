@@ -6,9 +6,12 @@
  * Arguments:
  *   0: Validate inactive records <BOOL> - Default true. A campaign save passes
  *      false and validates its inactive snapshot copies outside the boundary.
+ *   1: Step timings <ARRAY> - Default []. Receives [name, ms] pairs by reference.
  */
 
-params [["_validateInactive", true, [true]]];
+params [["_validateInactive", true, [true]], ["_stepMs", [], [[]]]];
+private _stepStart = diag_tickTime;
+private _markStep = { _stepMs pushBack [_this, round ((diag_tickTime - _stepStart) * 10000) / 10]; _stepStart = diag_tickTime; };
 
 private _groups = call FLO_fnc_virtualizationGetGroupMap;
 private _orphanedActiveGroups = [];
@@ -48,6 +51,7 @@ if (_orphanedActiveGroups isNotEqualTo []) then {
     };
 } forEach _groups;
 
+"vr.prescan" call _markStep;
 private _realGroups = createHashMap;
 private _spatial = call FLO_fnc_virtualizationGetSpatialState;
 private _spatialGrid = _spatial get "grid";
@@ -112,7 +116,9 @@ if ((count _spatialMeta) != (count _groups)) then {
         ];
     };
 } forEach _groups;
+"vr.groups" call _markStep;
 
 [_groups] call FLO_fnc_virtualizationValidateTransportGraph;
+"vr.transport" call _markStep;
 
 true

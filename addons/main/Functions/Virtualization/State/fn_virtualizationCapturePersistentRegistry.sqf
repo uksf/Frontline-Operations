@@ -1,4 +1,9 @@
-/* Settle pending crew transitions, then capture physical outcomes into an isolated copy. */
+/* Settle pending crew transitions, then capture physical outcomes into an isolated copy.
+ * Arguments: 0: Step timings <ARRAY> - Default []. Receives [name, ms] pairs by reference.
+ */
+params [["_stepMs", [], [[]]]];
+private _stepStart = diag_tickTime;
+private _markStep = { _stepMs pushBack [_this, round ((diag_tickTime - _stepStart) * 10000) / 10]; _stepStart = diag_tickTime; };
 if (canSuspend) then {
     throw "[VIRTUALIZATION] Persistent registry capture requires an unscheduled snapshot boundary";
 };
@@ -12,8 +17,10 @@ private _groups = call FLO_fnc_virtualizationGetGroupMap;
         [_x, _groupData, _groupData get "realGroup"] call FLO_fnc_virtualizationConvertAssetCrewToInfantryRemnant;
     };
 } forEach (keys _groups);
+"cr.remnants" call _markStep;
 
 private _snapshot = +_groups;
+"cr.copy" call _markStep;
 {
     private _groupId = _x;
     private _groupData = _y;
@@ -36,11 +43,13 @@ private _snapshot = +_groups;
     };
     [_groupData, _realGroup] call FLO_fnc_virtualizationCaptureRealGroupRuntimeState;
 } forEach _snapshot;
+"cr.activeSync" call _markStep;
 
 // Validate physical ownership while engine handles still describe this capture.
 // Scheduled serialization must not re-read those handles after simulation resumes.
 {
     if (_y get "isActive") then { [_y, _x] call FLO_fnc_virtualizationValidateGroup };
 } forEach _snapshot;
+"cr.activeValidate" call _markStep;
 
 _snapshot

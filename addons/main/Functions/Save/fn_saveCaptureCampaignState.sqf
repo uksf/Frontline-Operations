@@ -11,14 +11,14 @@ isNil {
 try {
     // Funding/deployment ticks are unscheduled. Capture their linked state and
     // physical/virtual vehicle ownership together before scheduled encoding.
-    [false] call FLO_fnc_virtualizationValidateRegistry;
+    [false, _stepMs] call FLO_fnc_virtualizationValidateRegistry;
     "validateRegistry" call _markStep;
     private _sideResources = createHashMap;
     { _sideResources set [_x, [_y] call FLO_fnc_sideResourcesSerialize]; } forEach FLO_SideResources;
     private _logistics = createHashMap;
     { _logistics set [_x, [_y] call FLO_fnc_logisticsNetworkSerialize]; } forEach FLO_Logistics_Networks;
     "economy" call _markStep;
-    private _virtualGroups = call FLO_fnc_virtualizationCapturePersistentRegistry;
+    private _virtualGroups = [_stepMs] call FLO_fnc_virtualizationCapturePersistentRegistry;
     "registry" call _markStep;
     _campaignState = createHashMapFromArray [
         ["sideResources", _sideResources],
