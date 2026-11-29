@@ -4,12 +4,13 @@
  *   Validates cross-record ownership and transport relationships.
  *
  * Arguments:
- *   0: Validate inactive records <BOOL> - Default true. A campaign save passes
- *      false and validates its inactive snapshot copies outside the boundary.
+ *   0: Validate each group record <BOOL> - Default true. A campaign save passes
+ *      false: it validates active snapshot copies after the physical sync and
+ *      inactive snapshot copies outside the boundary.
  *   1: Step timings <ARRAY> - Default []. Receives [name, ms] pairs by reference.
  */
 
-params [["_validateInactive", true, [true]], ["_stepMs", [], [[]]]];
+params [["_validateGroups", true, [true]], ["_stepMs", [], [[]]]];
 private _stepStart = diag_tickTime;
 private _markStep = { _stepMs pushBack [_this, round ((diag_tickTime - _stepStart) * 10000) / 10]; _stepStart = diag_tickTime; };
 
@@ -69,7 +70,7 @@ if ((count _spatialMeta) != (count _groups)) then {
 {
     private _groupId = _x;
     private _groupData = _y;
-    if (_validateInactive || {_groupData get "isActive"}) then {
+    if (_validateGroups) then {
         [_groupData, _groupId] call FLO_fnc_virtualizationValidateGroup;
     };
 
