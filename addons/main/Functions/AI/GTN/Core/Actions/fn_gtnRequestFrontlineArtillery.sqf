@@ -85,6 +85,8 @@ if (_bestScore < (_config get "frontlineArtilleryMinScore")) exitWith { [format 
 private _manager = _cmdr get "_artilleryManager";
 private _requestStatus = [_manager, _ownSide, _bestObjectiveId] call FLO_fnc_gtnArtilleryCanRequestMission;
 if !(_requestStatus select 0) exitWith { [format ["%1:%2s", _requestStatus select 1, _requestStatus select 2]] call _deny };
+private _affordStatus = [_manager, _ownSide, _config get "frontlineArtilleryRounds"] call FLO_fnc_gtnArtilleryCanAffordFrontline;
+if !(_affordStatus select 0) exitWith { [_affordStatus select 1] call _deny };
 
 private _contact = _picture get _bestObjectiveId;
 private _fresh = (_contact get "freshReportCount") > 0;

@@ -220,6 +220,7 @@ class GTNAssets {
     class gtnArtillerySelectLiveBattery {};
     class gtnArtilleryCanRequestMission {};
     class gtnArtilleryCalculateMissionCost {};
+    class gtnArtilleryCanAffordFrontline {};
     class gtnArtilleryApplyVirtualFireEffect {};
     class gtnArtilleryAuthorizeMission {};
     class gtnArtilleryEvaluateObservedTarget {};
