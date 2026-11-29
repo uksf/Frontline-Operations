@@ -99,6 +99,7 @@ private _targetContext = createHashMapFromArray [
     ["contactAgeSeconds", _contact get "ageSeconds"],
     ["uncertaintyRadius", _contact get "uncertaintyRadius"]
 ];
+_manager set ["lastRefusal", "BEFORE_AUTHORIZATION"];
 private _authorized = _manager call ["_requestFireMission", [
     _contact get "targetPos",
     _config get "frontlineArtilleryRounds",
@@ -122,9 +123,10 @@ _locks set [
 ];
 
 if (!_authorized) then {
-    [format ["FIRE_MISSION_REFUSED:live=%1 available=%2",
+    [format ["FIRE_MISSION_REFUSED:live=%1 available=%2 reason=%3",
         _manager call ["_isLiveArea", [_contact get "targetPos"]],
-        count ([_manager, _ownSide] call FLO_fnc_gtnArtilleryGetAvailableGroups)
+        count ([_manager, _ownSide] call FLO_fnc_gtnArtilleryGetAvailableGroups),
+        _manager get "lastRefusal"
     ]] call _deny;
 };
 if (_authorized) then {

@@ -32,7 +32,10 @@ if ((_groupData get "side") isNotEqualTo _requestSide) then {
 };
 
 private _cooldownStatus = [_manager, _requestSide, _objectiveId, _groupId] call FLO_fnc_gtnArtilleryCanRequestMission;
-if !(_cooldownStatus select 0) exitWith { false };
+if !(_cooldownStatus select 0) exitWith {
+    _manager set ["lastRefusal", _cooldownStatus select 1];
+    false
+};
 
 private _rounds = _missionRecord get "plannedRounds";
 private _costs = [_manager, _rounds] call FLO_fnc_gtnArtilleryCalculateMissionCost;
@@ -48,6 +51,7 @@ private _batteryObjectiveId = [
 ] call FLO_fnc_logisticsNetworkResolveNodeObjective;
 
 if (_batteryObjectiveId == "") exitWith {
+    _manager set ["lastRefusal", "OUTSIDE_LOGISTICS_REACH"];
     ["GTN Artillery", 3, format [
         "%1 artillery mission denied - battery %2 is outside secured logistics reach",
         _sideKey,
@@ -64,6 +68,7 @@ private _sourceObjectiveId = [
 ] call FLO_fnc_logisticsNetworkFindSupplySourceObjective;
 
 if (_sourceObjectiveId == "") exitWith {
+    _manager set ["lastRefusal", format ["NO_SUPPLY_SOURCE:%1", _localSupplyCost]];
     ["GTN Artillery", 3, format [
         "%1 artillery mission denied - no connected source can provide %2 Local Supplies to battery %3",
         _sideKey,
@@ -96,6 +101,14 @@ if (_requestKind != "PLAYER") then {
         ]
     ] call FLO_fnc_commanderSpendingEvaluate;
     _spendingAllowed = _spendingDecision get "allowed";
+    if (!_spendingAllowed) then {
+        _manager set ["lastRefusal", format ["SPEND_%1:cost=%2 available=%3 reserve=%4",
+            _spendingDecision get "reason",
+            _treasuryCost,
+            (_spendingDecision get "postSpendAvailable") + _treasuryCost,
+            _spendingDecision get "requiredReserve"
+        ]];
+    };
 };
 if (!_spendingAllowed) exitWith { false };
 
@@ -107,6 +120,7 @@ if !(_treasury call ["reserve", [
     _spendingActor,
     _missionId
 ]]) exitWith {
+    _manager set ["lastRefusal", "TREASURY_RESERVE_FAILED"];
     ["GTN Artillery", 3, format [
         "%1 artillery mission denied - treasury cannot commit %2 resources",
         _sideKey,
@@ -117,6 +131,7 @@ if !(_treasury call ["reserve", [
 
 if !([_network, _sourceNodeId, _localSupplyCost, _reason] call FLO_fnc_logisticsNetworkConsumeThroughput) exitWith {
     _treasury call ["releaseReservation", [_reservationId, "Artillery source Local Supplies changed"]];
+    _manager set ["lastRefusal", format ["THROUGHPUT:%1", _localSupplyCost]];
     false
 };
 
