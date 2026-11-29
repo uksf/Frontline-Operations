@@ -4,23 +4,31 @@ params [["_installationMarkers", [], [[]]], ["_saveRadius", 300, [0]]];
 private _campaignState = createHashMap;
 private _captureError = "";
 private _captureStart = diag_tickTime;
+private _stepStart = _captureStart;
+private _stepMs = [];
+private _markStep = { _stepMs pushBack [_this, round ((diag_tickTime - _stepStart) * 10000) / 10]; _stepStart = diag_tickTime; };
 isNil {
 try {
     // Funding/deployment ticks are unscheduled. Capture their linked state and
     // physical/virtual vehicle ownership together before scheduled encoding.
     [false] call FLO_fnc_virtualizationValidateRegistry;
+    "validateRegistry" call _markStep;
     private _sideResources = createHashMap;
     { _sideResources set [_x, [_y] call FLO_fnc_sideResourcesSerialize]; } forEach FLO_SideResources;
     private _logistics = createHashMap;
     { _logistics set [_x, [_y] call FLO_fnc_logisticsNetworkSerialize]; } forEach FLO_Logistics_Networks;
-    _campaignState = +createHashMapFromArray [
+    "economy" call _markStep;
+    private _virtualGroups = call FLO_fnc_virtualizationCapturePersistentRegistry;
+    "registry" call _markStep;
+    _campaignState = createHashMapFromArray [
         ["sideResources", _sideResources],
-        ["logisticsNetworkBySide", _logistics],
-        ["objectives", FLO_Objectives],
-        ["virtualGroups", call FLO_fnc_virtualizationCapturePersistentRegistry],
-        ["baseDeploymentState", call FLO_fnc_baseDeploySerializeState],
+        ["logisticsNetworkBySide", +_logistics],
+        ["objectives", +FLO_Objectives],
+        ["virtualGroups", _virtualGroups],
+        ["baseDeploymentState", +(call FLO_fnc_baseDeploySerializeState)],
         ["capturedAtTick", diag_tickTime]
     ];
+    "copy" call _markStep;
     private _commanders = FLO_GTN_ResourceManager call ["_getAllCommanders", []];
     private _savedCommanders = createHashMap;
     {
@@ -33,6 +41,7 @@ try {
         _savedCommanders set [_x, _state];
     } forEach ["EAST", "WEST"];
     _campaignState set ["aiCommanders", _savedCommanders];
+    "commanders" call _markStep;
     {
         _y set ["captureTimerSampleTick", _campaignState get "capturedAtTick"];
     } forEach (_campaignState get "objectives");
@@ -66,6 +75,7 @@ try {
         } forEach _nearVehs;
     } forEach _installationMarkers;
     _campaignState set ["vehicles", _vehHash];
+    "vehicles" call _markStep;
     ["SAVE", 3, format ["Vehicles: %1", count _vehHash]] call FLO_fnc_log;
     private _crateHash = createHashMap;
     private _saveCrates = (entities "ReammoBox_F") select { alive _x && { _x getVariable ["FLO_save_crate", false] } };
@@ -96,6 +106,7 @@ try {
         _crateHash set [_id, _crateData];
     } forEach _saveCrates;
     _campaignState set ["crates", _crateHash];
+    "crates" call _markStep;
     ["SAVE", 3, format ["Crates: %1", count _crateHash]] call FLO_fnc_log;
     private _fobArray = [];
     private _opArray = [];
@@ -122,6 +133,7 @@ try {
 
     _campaignState set ["fobs", _fobArray];
     _campaignState set ["ops", _opArray];
+    "structures" call _markStep;
     ["SAVE", 3, format ["Structures: %1 FOBs, %2 OPs", count _fobArray, count _opArray]] call FLO_fnc_log;
 } catch { _captureError = _exception; };
 };
@@ -131,7 +143,7 @@ if (_captureError != "") then {
 };
 private _captureMs = (diag_tickTime - _captureStart) * 1000;
 if (_captureMs > 20) then {
-    ["SAVE", 4, format ["[PERF] Coherent snapshot groups=%1 objectives=%2 vehicles=%3 sides=%4 captureMs=%5", count (_campaignState get "virtualGroups"), count (_campaignState get "objectives"), count (_campaignState get "vehicles"), count (_campaignState get "sideResources"), _captureMs]] call FLO_fnc_log;
+    ["SAVE", 3, format ["[PERF] Coherent snapshot groups=%1 objectives=%2 vehicles=%3 sides=%4 captureMs=%5 steps=%6", count (_campaignState get "virtualGroups"), count (_campaignState get "objectives"), count (_campaignState get "vehicles"), count (_campaignState get "sideResources"), _captureMs, _stepMs]] call FLO_fnc_log;
 };
 
 _campaignState
