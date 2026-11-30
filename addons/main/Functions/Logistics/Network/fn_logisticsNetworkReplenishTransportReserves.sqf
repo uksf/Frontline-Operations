@@ -84,11 +84,14 @@ private _airThroughputCost = _groupThroughputCosts get "helicopter";
 private _groundCreateCap = (_net get "TRANSPORT_RESERVE_REPLENISH_GROUND_PER_CHECK") min _groundMissing;
 private _airCreateCap = (_net get "TRANSPORT_RESERVE_REPLENISH_AIR_PER_CHECK") min _airMissing;
 
+private _wetBlockedUntil = _net getOrDefaultCall ["_wetReserveBlockedUntil", {createHashMap}, true];
 for "_i" from 1 to _groundCreateCap do {
     if !(_resources call ["canAfford", [_groundCost]]) exitWith {};
 
-    private _spawnObjectiveId = [_spawnObjectiveIds, _groundByObjective, _activeSupplyNodes, _reserveObjectiveId] call FLO_fnc_transportPickReserveSpawnObjective;
+    private _dryObjectiveIds = _spawnObjectiveIds select {(_wetBlockedUntil getOrDefault [_x, 0]) <= diag_tickTime};
+    private _spawnObjectiveId = [_dryObjectiveIds, _groundByObjective, _activeSupplyNodes, _reserveObjectiveId] call FLO_fnc_transportPickReserveSpawnObjective;
     if !(_spawnObjectiveId in _activeSupplyNodes) exitWith {};
+    if ((_wetBlockedUntil getOrDefault [_spawnObjectiveId, 0]) > diag_tickTime) exitWith {};
     private _sourceNodeId = (_activeSupplyNodes get _spawnObjectiveId) get "nodeId";
     private _spendingDecision = [
         _resources,
@@ -112,11 +115,8 @@ for "_i" from 1 to _groundCreateCap do {
     private _spawnPos = [_net, _spawnObjectiveId, _objectiveReserveCount, "ground", _reservePos] call FLO_fnc_transportResolveReserveSpawnPosition;
     _spawnPos = [_spawnPos, 500] call FLO_fnc_getSafeLandPos;
     if (surfaceIsWater _spawnPos) exitWith {
-        private _warnedUntil = _net getOrDefaultCall ["_wetReserveWarnedUntil", {createHashMap}, true];
-        if ((_warnedUntil getOrDefault [_spawnObjectiveId, 0]) <= diag_tickTime) then {
-            _warnedUntil set [_spawnObjectiveId, diag_tickTime + 300];
-            ["LOGISTICS", 2, format ["Skipped ground transport reserve at %1: no land within 500m of %2", _spawnObjectiveId, _spawnPos]] call FLO_fnc_log;
-        };
+        _wetBlockedUntil set [_spawnObjectiveId, diag_tickTime + 300];
+        ["LOGISTICS", 2, format ["Skipped ground transport reserve at %1 for 300s: the land search found no dry position within 500m of %2", _spawnObjectiveId, _spawnPos]] call FLO_fnc_log;
     };
 
     private _reservationId = format ["TRANSPORT:%1:GROUND:%2:%3", _sideKey, round (diag_tickTime * 1000), _i];
