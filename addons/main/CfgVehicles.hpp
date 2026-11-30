@@ -45,7 +45,8 @@ class CfgVehicles {
     class FLO_ModuleZeusExclusion : Module_F {
         scope = 1;
         scopeCurator = 2;
-        displayName = "AI Spawn Exclusion Zone";
+        displayName = "AI Spawn Exclusion Zone (200 m)";
+        floExclusionRadius = 200;
         icon = "A3\Modules_F\Data\portraitsector_ca.paa";
         portrait = "A3\Modules_F\Data\portraitsector_ca.paa";
         category = "FLO_Modules";

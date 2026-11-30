@@ -1,8 +1,9 @@
 /*
  * Function: FLO_fnc_zeusRegisterContextActions
  * Description:
- *   Adds the ZEN context menu actions that exclude a hovered player from AI spawning, or
- *   include the player again. Does nothing without ZEN or on a machine with no interface.
+ *   Adds a FLOPS group to the ZEN context menu, with actions that exclude a hovered player
+ *   from AI spawning, or include the player again. The group shows only when one of its
+ *   actions applies. Does nothing without ZEN or on a machine with no interface.
  *
  * Arguments:
  * None
@@ -15,6 +16,8 @@
  */
 
 if (!hasInterface || {!(missionNamespace getVariable ["FLO_MissionEnabled", false])} || {isNil "zen_context_menu_fnc_addAction"}) exitWith {};
+
+private _flopsPath = [["FLO_Flops", "FLOPS", ""] call zen_context_menu_fnc_createAction, [], 0] call zen_context_menu_fnc_addAction;
 
 {
     _x params ["_name", "_label", "_excluded"];
@@ -36,7 +39,7 @@ if (!hasInterface || {!(missionNamespace getVariable ["FLO_MissionEnabled", fals
         },
         _excluded
     ] call zen_context_menu_fnc_createAction;
-    [_action, [], 0] call zen_context_menu_fnc_addAction;
+    [_action, _flopsPath, 0] call zen_context_menu_fnc_addAction;
 } forEach [
     ["FLO_ExcludePlayerFromAI", "Exclude from AI spawning", true],
     ["FLO_IncludePlayerInAI", "Include in AI spawning", false]
