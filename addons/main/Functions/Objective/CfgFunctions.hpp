@@ -5,6 +5,7 @@ class Objective {
     class buildObjectiveLinks {};
     class moduleObjectiveExclusion {};
     class moduleZeusExclusion {};
+    class zeusDrawExclusionZones {postInit = 1;};
     class zeusRegisterContextActions {postInit = 1;};
     class zeusSetPlayerExcluded {};
     class objectiveCollectMapLocations {};
