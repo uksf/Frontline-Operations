@@ -1,0 +1,35 @@
+/*
+ * Function: FLO_fnc_moduleZeusExclusion
+ * Description:
+ *   Init handler of the Zeus exclusion zone module. The server registers the module as a
+ *   circular exclusion area of FLO_ZeusExclusionRadius metres (default 500) around the
+ *   module. The area follows the module when Zeus moves it, and stops counting when Zeus
+ *   deletes it.
+ *
+ * Arguments:
+ * 0: Module logic <OBJECT>
+ *
+ * Return Value:
+ * None
+ *
+ * Example:
+ * [_logic] call FLO_fnc_moduleZeusExclusion;
+ */
+
+params ["_logic"];
+
+if (!isServer || {!(missionNamespace getVariable ["FLO_MissionEnabled", false])}) exitWith {};
+
+for "_i" from (count FLO_ObjectiveExclusionAreas - 1) to 0 step -1 do {
+    if (isNull ((FLO_ObjectiveExclusionAreas select _i) select 0)) then {
+        FLO_ObjectiveExclusionAreas deleteAt _i;
+    };
+};
+
+private _radius = missionNamespace getVariable ["FLO_ZeusExclusionRadius", 500];
+FLO_ObjectiveExclusionAreas pushBack [_logic, [_radius, _radius, 0, false]];
+
+[{
+    params ["_logic", "_radius"];
+    ["OBJECTIVES", 3, format ["Registered Zeus exclusion zone at %1 with radius %2m", getPosATL _logic, _radius]] call FLO_fnc_log;
+}, [_logic, _radius]] call CBA_fnc_execNextFrame;

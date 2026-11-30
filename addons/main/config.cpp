@@ -9,7 +9,7 @@ class CfgPatches {
             "cba_settings",
             "uksf_mission"
         };
-        units[] = {"FLO_ModuleObjectiveExclusion"};
+        units[] = {"FLO_ModuleObjectiveExclusion", "FLO_ModuleZeusExclusion"};
         weapons[] = {};
     };
 };

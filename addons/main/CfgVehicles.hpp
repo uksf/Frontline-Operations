@@ -6,6 +6,8 @@ class CfgFactionClasses {
     };
 };
 
+class CBA_Extended_EventHandlers_base;
+
 class CfgVehicles {
     class Logic;
     class Module_F : Logic {
@@ -38,5 +40,19 @@ class CfgVehicles {
             class ModuleDescription : ModuleDescription {};
         };
         class ModuleDescription : ModuleDescription {};
+    };
+
+    class FLO_ModuleZeusExclusion : Module_F {
+        scope = 1;
+        scopeCurator = 2;
+        displayName = "AI Spawn Exclusion Zone";
+        icon = "A3\Modules_F\Data\portraitsector_ca.paa";
+        portrait = "A3\Modules_F\Data\portraitsector_ca.paa";
+        category = "FLO_Modules";
+        function = "";
+        class EventHandlers {
+            init = "_this call FLO_fnc_moduleZeusExclusion";
+            class CBA_Extended_EventHandlers : CBA_Extended_EventHandlers_base {};
+        };
     };
 };

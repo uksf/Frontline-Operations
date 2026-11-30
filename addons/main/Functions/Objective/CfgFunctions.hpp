@@ -4,6 +4,9 @@ class Objective {
     class objectiveConfig {};
     class buildObjectiveLinks {};
     class moduleObjectiveExclusion {};
+    class moduleZeusExclusion {};
+    class zeusRegisterContextActions {postInit = 1;};
+    class zeusSetPlayerExcluded {};
     class objectiveCollectMapLocations {};
     class objectiveIndexer {};
     class objectivePositionExcluded {};
