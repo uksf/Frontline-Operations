@@ -27,8 +27,7 @@ if ((keys _tuning) isNotEqualTo []) then {
         };
     } forEach [
         "transportReserveGroundCount",
-        "transportReserveAirCount",
-        "objectiveGroups"
+        "transportReserveAirCount"
     ];
 
     {
@@ -36,6 +35,7 @@ if ((keys _tuning) isNotEqualTo []) then {
             _catalog set [_x, [_catalog get _x, _tuning get _x] call FLO_fnc_factionMergePairs];
         };
     } forEach [
+        "objectiveGroups",
         "objectiveGroupTypeCaps",
         "groupCounts"
     ];

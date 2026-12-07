@@ -12,7 +12,7 @@
  */
 params ["_startIdc"];
 
-private _subtypes = ["capital", "city", "village", "local", "marine", "cluster"];
+private _subtypes = ["capital", "city", "town", "village", "local", "marine", "cluster"];
 private _groupTypes = ["infantry", "motorized", "mechanized", "armor", "air", "artillery", "mobile_aa", "static_aa"];
 private _specs = [];
 

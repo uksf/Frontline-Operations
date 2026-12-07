@@ -18,7 +18,7 @@ switch (toUpper _sideLabel) do {
         [2200] call FLO_fnc_factionBuildObjectiveGroupFieldSpecs
     };
     case "OPFOR": {
-        [2248] call FLO_fnc_factionBuildObjectiveGroupFieldSpecs
+        [2256] call FLO_fnc_factionBuildObjectiveGroupFieldSpecs
     };
     default {
         ["FACTIONS", 1, format ["Unknown objective group field side '%1'", _sideLabel]] call FLO_fnc_log;

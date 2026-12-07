@@ -29,6 +29,10 @@
         ["static_aa", 1],
         ["mobile_aa", 1]
     ]],
+    ["town", [
+        ["infantry", 6],
+        ["motorized", 1]
+    ]],
     ["village", [
         ["infantry", 3]
     ]],

@@ -29,6 +29,7 @@ private _resourceValues = createHashMapFromArray [
     ["city", 27],
     ["marine", 23],
     ["local", 18],
+    ["town", 18],
     ["village", 9],
     ["cluster", 2]
 ];

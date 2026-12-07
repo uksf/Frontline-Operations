@@ -106,6 +106,7 @@ private _baseLayerCount = switch (_subtype) do {
     case "city": { 4 };
     case "local": { 4 };
     case "marine": { 4 };
+    case "town": { 3 };
     case "village": { 3 };
     default { 3 };
 };
@@ -138,6 +139,7 @@ private _subtypeScore = switch (_subtype) do {
     case "city": { 25 };
     case "local": { 18 };
     case "marine": { 18 };
+    case "town": { 14 };
     case "village": { 10 };
     default { 12 };
 };

@@ -33,6 +33,7 @@ _anchorPos params ["_anchorX", "_anchorY", "_anchorW", "_anchorH"];
 private _subtypes = [
     ["capital", "Capital"],
     ["city", "City"],
+    ["town", "Town"],
     ["village", "Village"],
     ["local", "Local"],
     ["marine", "Marine"],
@@ -74,6 +75,6 @@ private _layout = createHashMapFromArray [
 ];
 
 [_display, _controls, "BLUFOR", "BLUFOR OBJECTIVE GROUPS", _anchorX, 2200, _layout] call FLO_fnc_factionDialogCreateObjectiveSideControls;
-[_display, _controls, "OPFOR", "OPFOR OBJECTIVE GROUPS", _anchorX + _sideW + _sideGap, 2248, _layout] call FLO_fnc_factionDialogCreateObjectiveSideControls;
+[_display, _controls, "OPFOR", "OPFOR OBJECTIVE GROUPS", _anchorX + _sideW + _sideGap, 2256, _layout] call FLO_fnc_factionDialogCreateObjectiveSideControls;
 
 uiNamespace setVariable ["FLO_FactionObjectiveGroupControls", _controls];

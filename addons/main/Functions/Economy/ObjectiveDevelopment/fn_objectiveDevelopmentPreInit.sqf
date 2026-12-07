@@ -14,7 +14,7 @@ FLO_ObjectiveDevelopmentConfig = createHashMapFromArray [
     ["shipmentAmount", 1500],
     ["assignmentRadius", 25],
     ["captureRetention", 0.75],
-    ["supportedObjectiveSubtypes", ["capital", "city", "marine", "local", "village", "cluster"]],
+    ["supportedObjectiveSubtypes", ["capital", "city", "marine", "local", "town", "village", "cluster"]],
     ["validBranches", ["REVENUE", "DEVELOPMENT"]],
     ["validProjectStates", ["FUNDING", "ACTIVE", "PAUSED_COMBAT", "BLOCKED_LOGISTICS"]],
     ["fundedProjectStates", ["ACTIVE", "PAUSED_COMBAT", "BLOCKED_LOGISTICS"]]

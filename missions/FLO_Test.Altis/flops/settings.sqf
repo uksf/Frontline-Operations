@@ -80,6 +80,7 @@ createHashMapFromArray [
         ["objectiveGroups", [
             ["capital", [["infantry", 12], ["motorized", 2], ["mechanized", 1], ["armor", 1], ["air", 1], ["artillery", 1], ["mobile_aa", 1], ["static_aa", 1]]],
             ["city",    [["infantry", 12], ["motorized", 2], ["mechanized", 1], ["armor", 1], ["air", 1], ["artillery", 1], ["mobile_aa", 1], ["static_aa", 1]]],
+            ["town",    [["infantry", 6], ["motorized", 1], ["mechanized", 0], ["armor", 0], ["air", 0], ["artillery", 0], ["mobile_aa", 0], ["static_aa", 0]]],
             ["village", [["infantry", 3], ["motorized", 0], ["mechanized", 0], ["armor", 0], ["air", 0], ["artillery", 0], ["mobile_aa", 0], ["static_aa", 0]]],
             ["local",   [["infantry", 6], ["motorized", 2], ["mechanized", 1], ["armor", 0], ["air", 0], ["artillery", 0], ["mobile_aa", 1], ["static_aa", 0]]],
             ["marine",  [["infantry", 3], ["motorized", 1], ["mechanized", 0], ["armor", 0], ["air", 0], ["artillery", 0], ["mobile_aa", 0], ["static_aa", 0]]],
@@ -100,6 +101,7 @@ createHashMapFromArray [
         ["objectiveGroups", [
             ["capital", [["infantry", 12], ["motorized", 2], ["mechanized", 1], ["armor", 1], ["air", 1], ["artillery", 1], ["mobile_aa", 1], ["static_aa", 1]]],
             ["city",    [["infantry", 12], ["motorized", 2], ["mechanized", 1], ["armor", 1], ["air", 1], ["artillery", 1], ["mobile_aa", 1], ["static_aa", 1]]],
+            ["town",    [["infantry", 6], ["motorized", 1], ["mechanized", 0], ["armor", 0], ["air", 0], ["artillery", 0], ["mobile_aa", 0], ["static_aa", 0]]],
             ["village", [["infantry", 3], ["motorized", 0], ["mechanized", 0], ["armor", 0], ["air", 0], ["artillery", 0], ["mobile_aa", 0], ["static_aa", 0]]],
             ["local",   [["infantry", 6], ["motorized", 2], ["mechanized", 1], ["armor", 0], ["air", 0], ["artillery", 0], ["mobile_aa", 1], ["static_aa", 0]]],
             ["marine",  [["infantry", 3], ["motorized", 1], ["mechanized", 0], ["armor", 0], ["air", 0], ["artillery", 0], ["mobile_aa", 0], ["static_aa", 0]]],
